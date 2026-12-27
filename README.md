@@ -14,10 +14,10 @@ Fuente de referencia: IBM Sample Data Sets / Kaggle Telco Customer Churn. El dat
 ## Instalación en Windows (PowerShell)
 ```powershell
 cd Proyecto_ChurnAI
+pip install -r requirements.txt
+python -m pip install --upgrade pip
 py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-pip install -r requirements.txt
 ```
 Si PowerShell bloquea la activación, ejecutar:
 `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`
