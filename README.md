@@ -34,10 +34,17 @@ Se recomienda Python 3.10–3.12.
 
 ```bash
 cd Proyecto_ChurnAI
-pip install -r requirements.txt
-python -m pip install --upgrade pip
-py -3.11 -m venv .venv
+python -m venv .venv
+```
+
+Windows:
+```powershell
 .\.venv\Scripts\Activate.ps1
+```
+
+Instale dependencias:
+```bash
+pip install -r requirements.txt
 ```
 
 Ejecute el entrenamiento:
