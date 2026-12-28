@@ -1,53 +1,64 @@
-# ChurnAI — Predicción de abandono de clientes
+# ChurnAI — Sistema Inteligente de Predicción de Abandono de Clientes
 
-Proyecto académico ACA 1: preparación de datos, análisis exploratorio, comparación de Regresión Logística, Random Forest y MLP, evaluación y aplicación Streamlit.
+Proyecto académico ACA 1 de la Especialización en Inteligencia Artificial — CUN.
 
-## Requisitos
-- Python 3.10–3.12 recomendado
-- VS Code con extensión Python y Jupyter, o Anaconda
-- Internet solo para descargar el dataset inicialmente
+## Equipo
+- Juan Diego Portela Lozano
+- Aris Jerson Lozano Timote
+- José Edersson Lozano Timote
+- Oscar Javier Martinez Rico
+- Arelis Paola Cañas Majul
 
-## Dataset
-Descargar el dataset IBM Telco Customer Churn (archivo `WA_Fn-UseC_-Telco-Customer-Churn.csv`) y guardarlo en `data/`.
-Fuente de referencia: IBM Sample Data Sets / Kaggle Telco Customer Churn. El dataset no se redistribuye en este paquete.
+## ¿Qué contiene este ZIP?
+- `notebooks/ACA1_ChurnAI_Notebook.ipynb`: notebook integral, preparado para Google Colab y ejecución local.
+- `data/`: dataset IBM Telco Customer Churn incluido en este paquete.
+- `app/train.py`: entrenamiento de Regresión Logística, Random Forest y MLP.
+- `app/app.py`: aplicación interactiva Streamlit.
+- `models/`: modelos serializados existentes; pueden regenerarse desde el notebook o `train.py`.
+- `results/`: métricas, gráficos y reportes existentes; deben actualizarse al ejecutar el entrenamiento.
+- `poster/`: contenido base del póster.
+- `video/`: guion de sustentación.
 
-## Instalación en Windows (PowerShell)
-```powershell
+## Opción 1. Abrir y ejecutar en Google Colab
+1. Descargue y descomprima este ZIP en su computador.
+2. Entre a [Google Colab](https://colab.research.google.com/).
+3. Seleccione **Archivo > Subir notebook** y cargue `notebooks/ACA1_ChurnAI_Notebook.ipynb`.
+4. En el panel **Archivos** de Colab, suba el CSV `WA_Fn-UseC_-Telco-Customer-Churn.csv` o la carpeta `data` del proyecto.
+5. Ejecute las celdas en orden, desde la primera hasta la última.
+6. El notebook busca automáticamente el CSV y crea las carpetas `models/` y `results/` en la raíz del proyecto detectada.
+
+Si Colab no encuentra el dataset, revise que el archivo CSV se haya cargado correctamente en el panel Archivos.
+
+## Opción 2. Ejecutar en computador
+Se recomienda Python 3.10–3.12.
+
+```bash
 cd Proyecto_ChurnAI
 pip install -r requirements.txt
 python -m pip install --upgrade pip
 py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
-Si PowerShell bloquea la activación, ejecutar:
-`Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`
 
-## Entrenar modelos
-```powershell
+Ejecute el entrenamiento:
+```bash
 python app/train.py
 ```
-Se generan `models/churn_pipeline_*.joblib` y `results/metricas_modelos.csv`.
 
-## Ejecutar Streamlit
-```powershell
+Inicie Streamlit:
+```bash
 streamlit run app/app.py
 ```
-La app se abrirá en el navegador local, normalmente `http://localhost:8501`.
 
-## Notebook
-Abrir `notebooks/ACA1_Churn_Analisis_Modelado.ipynb` desde VS Code (extensiones Python y Jupyter) o Jupyter:
-```powershell
-jupyter notebook
-```
+## Modelos y evaluación
+Se comparan:
+- Regresión Logística
+- Random Forest
+- MLP (red neuronal multicapa)
 
-## Estructura
-- `data/`: dataset local, no incluido
-- `app/train.py`: limpieza, entrenamiento, métricas y exportación
-- `app/app.py`: interfaz interactiva y predicción
-- `notebooks/`: notebook reproducible
-- `models/`: modelos serializados
-- `results/`: métricas y gráficos
-- `poster/`: plantilla de póster académico
-- `video/`: guion de sustentación
+Las métricas incluidas en `results/` son archivos de referencia del paquete y pueden no corresponder a la última ejecución. Para presentar resultados, ejecute nuevamente el notebook o `python app/train.py` y use los valores recién generados.
 
-Importante: el paquete incluye código y plantilla, no resultados experimentales precalculados. Ejecutar entrenamiento con el dataset para obtener métricas reales.
+## Importante
+- La predicción es una estimación, no una certeza de abandono.
+- No invente métricas ni conclusiones: utilice los resultados reales de la ejecución.
+- Los umbrales de riesgo de la aplicación son demostrativos y requieren validación con datos del negocio antes de un uso real.
